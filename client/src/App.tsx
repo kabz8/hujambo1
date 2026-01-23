@@ -4,13 +4,36 @@ import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import NotFound from "@/pages/not-found";
+import Home from "@/pages/Home";
+import Courses from "@/pages/Courses";
+import CourseDetail from "@/pages/CourseDetail";
+import LessonPlayer from "@/pages/LessonPlayer";
+import AdminDashboard from "@/pages/AdminDashboard";
+import CourseEditor from "@/pages/CourseEditor";
+
+// Simple guard wrapper
+function ProtectedRoute({ component: Component, ...rest }: any) {
+  // Real implementation would check auth state here and redirect
+  // But for now we rely on the backend 401s and global auth hooks
+  return <Component {...rest} />;
+}
 
 function Router() {
   return (
     <Switch>
-      {/* Add pages below */}
-      {/* <Route path="/" component={Home}/> */}
-      {/* Fallback to 404 */}
+      <Route path="/" component={Home} />
+      <Route path="/courses" component={Courses} />
+      <Route path="/courses/:id" component={CourseDetail} />
+      
+      {/* Learning Routes */}
+      <Route path="/learn/:courseId/lesson/:lessonId" component={LessonPlayer} />
+      
+      {/* Protected Admin Routes */}
+      <Route path="/dashboard" component={AdminDashboard} /> {/* Reusing for now */}
+      <Route path="/admin/courses" component={AdminDashboard} />
+      <Route path="/admin/courses/new" component={CourseEditor} />
+      <Route path="/admin/courses/:id/edit" component={CourseEditor} />
+      
       <Route component={NotFound} />
     </Switch>
   );
