@@ -1,7 +1,7 @@
 import { Layout } from "@/components/Layout";
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
-import { ArrowRight, CheckCircle2, Globe2, Sparkles } from "lucide-react";
+import { ArrowRight, CheckCircle2, Globe2, Sparkles, Clock } from "lucide-react";
 import { motion } from "framer-motion";
 import { useCourses } from "@/hooks/use-courses";
 import { CourseCard } from "@/components/CourseCard";
