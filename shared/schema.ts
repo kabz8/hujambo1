@@ -1,8 +1,18 @@
-import { pgTable, text, serial, integer, boolean, timestamp, varchar, jsonb, pgEnum } from "drizzle-orm/pg-core";
+import { pgTable, text, serial, integer, boolean, timestamp, varchar, jsonb, pgEnum, index } from "drizzle-orm/pg-core";
 import { sql } from "drizzle-orm";
 import { relations } from "drizzle-orm";
 import { createInsertSchema } from "drizzle-zod";
 import { z } from "zod";
+
+export const sessions = pgTable(
+  "sessions",
+  {
+    sid: varchar("sid").primaryKey(),
+    sess: jsonb("sess").notNull(),
+    expire: timestamp("expire").notNull(),
+  },
+  (table) => [index("IDX_session_expire").on(table.expire)]
+);
 
 export const userRoleEnum = pgEnum("user_role", ["student", "instructor", "admin"]);
 export const courseLevelEnum = pgEnum("course_level", ["beginner", "intermediate", "advanced"]);
