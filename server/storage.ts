@@ -81,7 +81,7 @@ export class DatabaseStorage implements IStorage {
     if (filters?.search) {
       conditions.push(ilike(courses.title, `%${filters.search}%`));
     }
-    if (filters?.level) {
+    if (filters?.level && filters.level !== 'undefined') {
       conditions.push(eq(courses.level, filters.level as any));
     }
     if (filters?.isPublished !== undefined) {

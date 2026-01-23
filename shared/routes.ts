@@ -4,11 +4,14 @@ import {
   insertModuleSchema, 
   insertLessonSchema, 
   insertReviewSchema,
+  insertUserSchema,
   courses,
   modules,
   lessons,
   reviews,
-  enrollments
+  enrollments,
+  users,
+  type User
 } from './schema';
 
 export const errorSchemas = {
@@ -28,6 +31,43 @@ export const errorSchemas = {
 };
 
 export const api = {
+  auth: {
+    register: {
+      method: 'POST' as const,
+      path: '/api/auth/register',
+      input: insertUserSchema,
+      responses: {
+        201: z.custom<User>(),
+        400: errorSchemas.validation,
+      },
+    },
+    login: {
+      method: 'POST' as const,
+      path: '/api/auth/login',
+      input: z.object({
+        email: z.string().email(),
+        password: z.string(),
+      }),
+      responses: {
+        200: z.custom<User>(),
+        401: errorSchemas.unauthorized,
+      },
+    },
+    logout: {
+      method: 'POST' as const,
+      path: '/api/auth/logout',
+      responses: {
+        200: z.object({ success: z.boolean() }),
+      },
+    },
+    me: {
+      method: 'GET' as const,
+      path: '/api/auth/me',
+      responses: {
+        200: z.custom<User | null>(),
+      },
+    },
+  },
   courses: {
     list: {
       method: 'GET' as const,

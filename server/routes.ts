@@ -5,15 +5,116 @@ import { setupAuth, registerAuthRoutes, isAuthenticated } from "./replit_integra
 import { api, errorSchemas } from "@shared/routes";
 import { z } from "zod";
 
+import passport from "passport";
+import { Strategy as LocalStrategy } from "passport-local";
+import session from "express-session";
+import connectPg from "connect-pg-simple";
+import scrypt from "crypto";
+import { promisify } from "util";
+import { pool } from "./db";
+
+const scryptAsync = promisify(scrypt.scrypt);
+
+async function comparePasswords(supplied: string, stored: string) {
+  const [hashed, salt] = stored.split(".");
+  const buf = (await scryptAsync(supplied, salt, 64)) as Buffer;
+  return buf.toString("hex") === hashed;
+}
+
 export async function registerRoutes(
   httpServer: Server,
   app: Express
 ): Promise<Server> {
-  // Auth Setup
-  await setupAuth(app);
-  registerAuthRoutes(app);
+  // Auth Middleware Setup
+  const PostgresSessionStore = connectPg(session);
+  const sessionStore = new PostgresSessionStore({
+    pool,
+    createTableIfMissing: false,
+    tableName: "sessions",
+  });
+
+  app.use(
+    session({
+      secret: process.env.SESSION_SECRET!,
+      resave: false,
+      saveUninitialized: false,
+      store: sessionStore,
+      cookie: {
+        secure: app.get("env") === "production",
+      },
+    })
+  );
+
+  app.use(passport.initialize());
+  app.use(passport.session());
+
+  passport.use(
+    new LocalStrategy(
+      { usernameField: "email" },
+      async (email, password, done) => {
+        try {
+          const user = await storage.getUserByEmail(email);
+          if (!user || !(await comparePasswords(password, user.password))) {
+            return done(null, false);
+          }
+          return done(null, user);
+        } catch (err) {
+          return done(err);
+        }
+      }
+    )
+  );
+
+  passport.serializeUser((user: any, done) => done(null, user.id));
+  passport.deserializeUser(async (id: string, done) => {
+    try {
+      const user = await storage.getUser(id);
+      done(null, user);
+    } catch (err) {
+      done(err);
+    }
+  });
+
+  // Auth Routes
+  app.post(api.auth.register.path, async (req, res) => {
+    try {
+      const existing = await storage.getUserByEmail(req.body.email);
+      if (existing) {
+        return res.status(400).json({ message: "User already exists" });
+      }
+      const user = await storage.createUser(req.body);
+      req.login(user, (err) => {
+        if (err) return res.status(500).json({ message: "Login failed" });
+        res.status(201).json(user);
+      });
+    } catch (err) {
+      res.status(400).json({ message: "Registration failed" });
+    }
+  });
+
+  app.post(api.auth.login.path, passport.authenticate("local"), (req, res) => {
+    res.json(req.user);
+  });
+
+  app.post(api.auth.logout.path, (req, res, next) => {
+    req.logout((err) => {
+      if (err) return next(err);
+      res.json({ success: true });
+    });
+  });
+
+  app.get(api.auth.me.path, (req, res) => {
+    res.json(req.user || null);
+  });
+
+  // Simplified isAuthenticated for custom auth
+  const isAuthed = (req: any, res: any, next: any) => {
+    if (req.isAuthenticated()) return next();
+    res.status(401).json({ message: "Unauthorized" });
+  };
 
   // === Public Routes ===
+  // ... rest of routes using isAuthed instead of isAuthenticated if needed
 
   // List Courses
   app.get(api.courses.list.path, async (req, res) => {
