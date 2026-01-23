@@ -1,0 +1,315 @@
+Build a modern online language-learning platform for hu-jambo.com that allows users to learn Kiswahili through structured courses, and allows administrators to fully manage all content and platform operations through an Admin Dashboard that also serves as the CMS,the navbar should have the darkmode/lightmode toggler and a language selection dropdown(English and Kiswahili) for now
+
+The platform must include Loom AI integration for video creation, lesson delivery, and admin workflows.
+
+🌍 PUBLIC WEBSITE REQUIREMENTS
+Pages
+
+Home
+
+Courses
+
+Course Detail
+
+Pricing
+
+About
+
+Contact
+
+Login / Signup
+
+Homepage
+
+Hero section with CTA (Start Learning Kiswahili)
+
+Featured courses (grid layout)
+
+How it works
+
+Testimonials
+
+Footer with links & newsletter
+
+Courses Page (INSPIRED BY miss-excel.com)
+
+Card-based course layout
+
+Consistent card sizing
+
+Course image, title, short description
+
+Level tags (Beginner / Intermediate / Advanced)
+
+Duration
+
+Price
+
+CTA buttons (Enroll Now, View Details)
+
+Filters by level + search
+
+Course Detail Page
+
+Course hero section
+
+Learning outcomes
+
+Course structure (modules & lessons)
+
+Instructor info
+
+Reviews
+
+Sticky enrollment CTA
+
+Design Style
+
+Clean, modern SaaS UI
+
+Friendly educational feel
+
+Mobile-responsive
+
+Clear typography & whitespace
+
+Trust-building visuals
+
+📚 COURSE STRUCTURE
+
+Courses → Modules → Lessons
+
+Lesson types:
+
+Video
+
+Text
+
+Audio
+
+Quiz
+
+Downloadable resources
+
+Progress tracking per student
+
+Completion certificates (optional)
+
+🧠 LOOM AI INTEGRATION (VERY IMPORTANT)
+Use Loom AI for:
+
+Lesson Video Creation
+
+Admins/instructors can record Loom videos directly or embed Loom links
+
+Loom AI auto-generates:
+
+Titles
+
+Summaries
+
+Chapters
+
+Transcripts
+
+Store Loom video metadata in CMS
+
+AI Lesson Enhancement
+
+Automatically convert Loom transcripts into:
+
+Lesson text content
+
+Downloadable summaries
+
+Quizzes (optional)
+
+Admin Training & Internal Docs
+
+Use Loom AI to create internal admin walkthroughs
+
+Attach Loom videos to CMS sections (e.g., “How to create a course”)
+
+Student Experience
+
+Video player optimized for Loom embeds
+
+Chapter navigation
+
+Speed control
+
+Captions enabled
+
+🛠️ ADMIN DASHBOARD (CMS – CRITICAL FEATURE)
+
+Access: /admin
+Purpose: Full control center for the entire platform (no code required)
+
+🧭 Admin Navigation
+
+Dashboard Overview
+
+Courses
+
+Lessons / Modules
+
+Students
+
+Instructors
+
+Pages (CMS)
+
+Media Library
+
+Reviews
+
+Payments & Pricing
+
+Analytics
+
+Loom AI Videos
+
+Roles & Permissions
+
+Settings
+
+📊 Dashboard Overview
+
+Total users
+
+Active enrollments
+
+Revenue metrics
+
+Popular courses
+
+Recent activity
+
+📚 Courses CMS
+
+Admins can:
+
+Create / edit / delete / publish courses
+
+Assign instructors
+
+Set pricing
+
+Feature courses
+
+Preview as student
+
+Attach Loom videos to lessons
+
+📖 Lessons CMS
+
+Drag-and-drop lesson ordering
+
+Select lesson type
+
+Embed or record Loom videos
+
+Auto-import Loom transcripts
+
+Rich text editor
+
+Attach files
+
+📝 Pages CMS
+
+Edit site pages visually
+
+Section-based content editor
+
+SEO fields
+
+Draft / publish workflow
+
+📂 Media Library
+
+Upload & manage images, PDFs, audio
+
+Reuse media across lessons & pages
+
+⭐ Reviews & Testimonials
+
+Approve / reject
+
+Feature on homepage or course pages
+
+💳 Payments & Pricing
+
+View transactions
+
+Set course prices
+
+Revenue reports
+
+📈 Analytics
+
+Course performance
+
+Completion rates
+
+Revenue per course
+
+User growth
+
+🔐 Roles & Permissions
+
+Super Admin
+
+Content Admin
+
+Instructor
+
+Support
+
+⚙️ Global Settings
+
+Branding
+
+Site metadata
+
+Email templates
+
+Default SEO
+
+Language settings
+
+🔒 TECHNICAL REQUIREMENTS
+
+Secure authentication
+
+Role-based access control
+
+Draft autosave
+
+Activity logs
+
+API-ready backend
+
+Scalable database design
+
+🧩 RECOMMENDED STACK (FLEXIBLE)
+
+Frontend: React / Next.js
+
+Backend: Node.js / Laravel / Django
+
+Database: PostgreSQL
+
+CMS: Custom Headless CMS
+
+Video: Loom AI API integration
+
+Hosting: Cloud-based
+
+✅ SUCCESS CRITERIA
+
+The platform must allow Hu-Jambo to:
+✔ Launch courses without developers
+✔ Manage content entirely from admin
+✔ Create & manage video lessons using Loom AI
+✔ Scale users, courses, and instructors
+✔ Deliver a premium learning experience
