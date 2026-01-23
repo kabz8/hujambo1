@@ -10,11 +10,21 @@ import {
   type InsertReview, type Review
 } from "@shared/schema";
 import { eq, and, desc, ilike, sql } from "drizzle-orm";
+import scrypt from "crypto";
+import { promisify } from "util";
+
+const scryptAsync = promisify(scrypt.scrypt);
+
+async function hashPassword(password: string) {
+  const salt = scrypt.randomBytes(16).toString("hex");
+  const buf = (await scryptAsync(password, salt, 64)) as Buffer;
+  return `${buf.toString("hex")}.${salt}`;
+}
 
 export interface IStorage {
   // Auth & Users
   getUser(id: string): Promise<User | undefined>;
-  getUserByUsername(username: string): Promise<User | undefined>;
+  getUserByEmail(email: string): Promise<User | undefined>;
   createUser(user: InsertUser): Promise<User>;
   
   // Courses
@@ -46,20 +56,20 @@ export interface IStorage {
 }
 
 export class DatabaseStorage implements IStorage {
-  // Users (handled mainly by auth module, but useful helper here)
+  // Users
   async getUser(id: string): Promise<User | undefined> {
     const [user] = await db.select().from(users).where(eq(users.id, id));
     return user;
   }
 
-  async getUserByUsername(username: string): Promise<User | undefined> {
-    // Note: Replit Auth doesn't guarantee username field usage same as local auth
-    // This is a placeholder if needed
-    return undefined; 
+  async getUserByEmail(email: string): Promise<User | undefined> {
+    const [user] = await db.select().from(users).where(eq(users.email, email));
+    return user;
   }
 
   async createUser(user: InsertUser): Promise<User> {
-    const [newUser] = await db.insert(users).values(user).returning();
+    const hashedPassword = await hashPassword(user.password);
+    const [newUser] = await db.insert(users).values({ ...user, password: hashedPassword }).returning();
     return newUser;
   }
 

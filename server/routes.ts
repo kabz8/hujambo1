@@ -180,12 +180,14 @@ async function seedDatabase() {
     // Create a seed instructor
     const instructor = await storage.createUser({
       email: "instructor@hujambo.com",
+      password: "password123",
       firstName: "Mwalimu",
       lastName: "Juma",
       profileImageUrl: "https://images.unsplash.com/photo-1531384441138-2736e62e0919",
+      role: "instructor"
     });
 
-    const course = await storage.createCourse({
+    const course1 = await storage.createCourse({
       title: "Introduction to Kiswahili",
       description: "Learn the basics of the Swahili language. Greetings, numbers, and basic sentence structure.",
       price: 0,
@@ -195,8 +197,28 @@ async function seedDatabase() {
       instructorId: instructor.id, 
     });
 
+    const course2 = await storage.createCourse({
+      title: "Business Swahili",
+      description: "Master the professional terminology needed for business interactions in East Africa.",
+      price: 2999,
+      level: "intermediate",
+      imageUrl: "https://images.unsplash.com/photo-1552664730-d307ca884978",
+      isPublished: true,
+      instructorId: instructor.id, 
+    });
+
+    const course3 = await storage.createCourse({
+      title: "Advanced Grammar & Literature",
+      description: "Deep dive into complex sentence structures and classical Swahili poetry.",
+      price: 4999,
+      level: "advanced",
+      imageUrl: "https://images.unsplash.com/photo-1544648151-182aa4200171",
+      isPublished: true,
+      instructorId: instructor.id, 
+    });
+
     const module1 = await storage.createModule({
-      courseId: course.id,
+      courseId: course1.id,
       title: "Module 1: Greetings & Introductions",
       order: 1,
       description: "How to say hello and introduce yourself."
