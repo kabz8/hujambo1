@@ -61,28 +61,28 @@ export function Layout({ children }: { children: React.ReactNode }) {
 
             <nav className="hidden md:flex items-center gap-6">
               <Link href="/courses">
-                <a className={cn(
-                  "text-sm font-medium transition-colors hover:text-primary",
+                <span className={cn(
+                  "text-sm font-medium transition-colors hover:text-primary cursor-pointer",
                   location === "/courses" ? "text-primary" : "text-muted-foreground"
                 )}>
                   Courses
-                </a>
+                </span>
               </Link>
               <Link href="/about">
-                <a className={cn(
-                  "text-sm font-medium transition-colors hover:text-primary",
+                <span className={cn(
+                  "text-sm font-medium transition-colors hover:text-primary cursor-pointer",
                   location === "/about" ? "text-primary" : "text-muted-foreground"
                 )}>
                   About
-                </a>
+                </span>
               </Link>
               <Link href="/contact">
-                <a className={cn(
-                  "text-sm font-medium transition-colors hover:text-primary",
+                <span className={cn(
+                  "text-sm font-medium transition-colors hover:text-primary cursor-pointer",
                   location === "/contact" ? "text-primary" : "text-muted-foreground"
                 )}>
                   Contact
-                </a>
+                </span>
               </Link>
             </nav>
           </div>
