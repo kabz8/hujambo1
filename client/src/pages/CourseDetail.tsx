@@ -32,15 +32,6 @@ export default function CourseDetail() {
       <Layout>
         <div className="container-custom py-12">
           <Skeleton className="h-[400px] w-full rounded-2xl mb-8" />
-          <div className="grid lg:grid-cols-3 gap-8">
-            <div className="lg:col-span-2 space-y-4">
-              <Skeleton className="h-8 w-3/4" />
-              <Skeleton className="h-4 w-full" />
-              <Skeleton className="h-4 w-full" />
-              <Skeleton className="h-4 w-2/3" />
-            </div>
-            <Skeleton className="h-[300px] w-full rounded-xl" />
-          </div>
         </div>
       </Layout>
     );
@@ -50,7 +41,7 @@ export default function CourseDetail() {
 
   const handleEnroll = () => {
     if (!isAuthenticated) {
-      window.location.href = "/api/login";
+      window.location.href = "/login";
       return;
     }
     enroll(course.id, {
@@ -60,13 +51,6 @@ export default function CourseDetail() {
           description: "You can now start learning.",
         });
       },
-      onError: (err) => {
-        toast({
-          title: "Enrollment Failed",
-          description: err.message,
-          variant: "destructive",
-        });
-      }
     });
   };
 
@@ -75,196 +59,188 @@ export default function CourseDetail() {
 
   return (
     <Layout>
-      {/* Header / Hero */}
-      <div className="bg-primary/5 border-b pb-12 pt-16">
+      {/* Sticky Header */}
+      <div className="sticky top-0 z-50 bg-white/95 backdrop-blur border-b py-3 md:py-4">
+        <div className="container-custom flex items-center justify-between">
+          <div>
+            <h2 className="font-display font-black text-lg md:text-xl">{course.title}</h2>
+            <p className="text-xs text-muted-foreground hidden sm:block">Join 30,000+ students mastering Kiswahili</p>
+          </div>
+          <div className="flex items-center gap-4">
+            <div className="flex items-baseline gap-2">
+              <span className="text-muted-foreground line-through text-sm font-medium">$599</span>
+              <span className="text-lg md:text-2xl font-black text-primary">$199</span>
+            </div>
+            <Button 
+              className="rounded-full bg-[#9b4dff] hover:bg-[#8a3ff2] text-white px-6 font-bold h-10 md:h-12 text-sm md:text-base shadow-lg shadow-purple-500/20"
+              onClick={handleEnroll}
+              disabled={isEnrolling}
+            >
+              Buy Now!
+            </Button>
+          </div>
+        </div>
+      </div>
+
+      {/* Hero Section */}
+      <div className="bg-[#fdfcf9] pt-12 md:pt-20 pb-20 overflow-hidden">
         <div className="container-custom">
-          <div className="grid lg:grid-cols-3 gap-12">
-            <div className="lg:col-span-2 space-y-6">
-              <div className="flex gap-2">
-                <Badge variant="outline" className="border-primary/20 text-primary bg-primary/5">
-                  {course.level.charAt(0).toUpperCase() + course.level.slice(1)} Level
-                </Badge>
-                <Badge variant="secondary">Kiswahili</Badge>
-              </div>
-              
-              <h1 className="text-4xl lg:text-5xl font-display font-bold leading-tight">
-                {course.title}
+          <div className="grid lg:grid-cols-2 gap-12 items-center">
+            <div className="space-y-8">
+              <h1 className="text-5xl md:text-7xl font-display font-black leading-tight tracking-tight">
+                {course.title.split(' ').map((word, i) => (
+                  <span key={i} className={i >= 1 ? "block text-[#2d2d2d]" : ""}>{word} </span>
+                ))}
               </h1>
               
-              <p className="text-lg text-muted-foreground leading-relaxed">
+              <div className="flex gap-4 font-black tracking-widest text-xs uppercase">
+                <span className="text-[#9b4dff]">Total Value: $599</span>
+                <span className="text-[#10b981]">Your Price: $199.00</span>
+              </div>
+
+              <p className="text-lg md:text-xl text-[#4a4a4a] leading-relaxed max-w-xl font-medium">
                 {course.description}
               </p>
 
-              <div className="flex flex-wrap items-center gap-6 text-sm text-muted-foreground">
-                <div className="flex items-center gap-2">
-                  <BookOpen className="w-4 h-4 text-primary" />
-                  <span>{course.modules?.length || 0} Modules</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <PlayCircle className="w-4 h-4 text-primary" />
-                  <span>{totalLessons} Lessons</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <Clock className="w-4 h-4 text-primary" />
-                  <span>Self-paced</span>
-                </div>
-              </div>
-
-              <div className="pt-4 flex items-center gap-4">
-                <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-full bg-muted overflow-hidden">
-                    {/* Placeholder instructor avatar */}
-                    <img 
-                      src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&q=80&w=200" 
-                      alt="Instructor" 
-                      className="w-full h-full object-cover"
-                    />
-                  </div>
-                  <div>
-                    <p className="text-sm font-medium text-foreground">Sarah Johnson</p>
-                    <p className="text-xs text-muted-foreground">Lead Instructor</p>
-                  </div>
-                </div>
+              <div className="flex flex-wrap gap-4 pt-4">
+                <Button 
+                  className="rounded-full bg-[#9b4dff] hover:bg-[#8a3ff2] text-white px-10 h-14 text-lg font-black shadow-xl shadow-purple-500/30"
+                  onClick={handleEnroll}
+                >
+                  Buy Now!
+                </Button>
+                <Button variant="outline" className="rounded-full border-2 border-black bg-transparent px-8 h-14 text-lg font-black hover:bg-black hover:text-white transition-all gap-2">
+                  <PlayCircle className="w-5 h-5" />
+                  Watch Trailer
+                </Button>
               </div>
             </div>
 
-            {/* Sidebar Card (Desktop) */}
-            <div className="hidden lg:block relative">
-              <div className="bg-background rounded-2xl shadow-xl border border-border/50 p-6 sticky top-24">
-                <div className="aspect-video rounded-lg overflow-hidden bg-muted mb-6 relative group cursor-pointer">
-                  <img 
-                    src={course.imageUrl || "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&q=80&w=800"} 
-                    alt={course.title} 
-                    className="w-full h-full object-cover"
+            <div className="relative">
+              <div className="relative z-10 rounded-[2.5rem] overflow-hidden shadow-[0_40px_100px_-20px_rgba(0,0,0,0.3)] border-[12px] border-black aspect-[16/10] bg-white">
+                {course.modules?.[0]?.lessons?.[0]?.videoUrl ? (
+                  <iframe
+                    src={course.modules[0].lessons[0].videoUrl.replace('/share/', '/embed/')}
+                    frameBorder="0"
+                    allowFullScreen
+                    className="absolute inset-0 w-full h-full"
                   />
-                  <div className="absolute inset-0 bg-black/20 group-hover:bg-black/10 transition-colors flex items-center justify-center">
-                    <div className="w-12 h-12 bg-white/90 rounded-full flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
-                      <PlayCircle className="w-6 h-6 text-primary ml-1" />
-                    </div>
-                  </div>
-                </div>
-
-                <div className="mb-6">
-                  <div className="flex items-end justify-between mb-2">
-                    <span className="text-3xl font-bold text-primary">
-                      {course.price === 0 ? "Free" : `$${(course.price / 100).toFixed(2)}`}
-                    </span>
-                    {course.price > 0 && (
-                      <span className="text-sm text-muted-foreground line-through mb-1">
-                        $${(course.price / 100 * 1.5).toFixed(2)}
-                      </span>
-                    )}
-                  </div>
-                  <p className="text-sm text-green-600 font-medium">Full lifetime access</p>
-                </div>
-
-                {isEnrolled ? (
-                   <Link href={`/learn/${course.id}/lesson/${course.modules?.[0]?.lessons?.[0]?.id || ''}`}>
-                    <Button className="w-full h-11 text-base font-semibold shadow-lg shadow-primary/20">
-                      Continue Learning
-                    </Button>
-                  </Link>
                 ) : (
-                  <Button 
-                    className="w-full h-11 text-base font-semibold shadow-lg shadow-primary/20"
-                    onClick={handleEnroll}
-                    disabled={isEnrolling || isCheckingEnrollment}
-                  >
-                    {isEnrolling ? "Enrolling..." : "Enroll Now"}
-                  </Button>
+                  <div className="absolute inset-0 flex items-center justify-center bg-[#1a1a1a] text-white/20">
+                    <PlayCircle className="w-24 h-24" />
+                  </div>
                 )}
+              </div>
+              {/* Desktop Base */}
+              <div className="absolute -bottom-10 left-1/2 -translate-x-1/2 w-[35%] h-10 bg-[#e5e5e5] rounded-b-2xl z-0" />
+            </div>
+          </div>
+        </div>
+      </div>
 
-                <p className="text-xs text-muted-foreground text-center mt-4">
-                  30-day money-back guarantee
+      {/* Mint Section */}
+      <div className="bg-[#98dfb6] py-24">
+        <div className="container-custom text-center">
+          <h2 className="text-4xl md:text-5xl font-display font-black mb-20 text-[#2d2d2d]">Do you ever feel like...</h2>
+          <div className="grid md:grid-cols-4 gap-12">
+            {[
+              { icon: "📄", title: "Struggling to find the right words when speaking Kiswahili?" },
+              { icon: "👤", title: "Want to connect deeper with East African culture?" },
+              { icon: "⏳", title: "Feeling like you're learning too slowly on your own?" },
+              { icon: "⚙️", title: "Confused by complex grammar and sentence structures?" }
+            ].map((item, i) => (
+              <div key={i} className="flex flex-col items-center gap-6 group">
+                <div className="text-6xl filter grayscale group-hover:grayscale-0 transition-all duration-500 scale-110">
+                  {item.icon}
+                </div>
+                <p className="text-sm md:text-base font-bold text-[#2d2d2d] leading-relaxed max-w-[200px]">
+                  {item.title}
                 </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {/* Curriculum Section */}
+      <div className="bg-[#fdfcf9] py-24 border-b">
+        <div className="container-custom">
+          <div className="grid lg:grid-cols-12 gap-16">
+            <div className="lg:col-span-4">
+              <h2 className="text-5xl font-display font-black mb-4 leading-tight">Course Curriculum</h2>
+              <p className="text-muted-foreground font-bold tracking-widest text-xs uppercase mb-8">
+                {totalLessons} VIDEO LESSONS • 10+ RESOURCES
+              </p>
+              
+              <div className="space-y-4">
+                <Accordion type="single" collapsible className="w-full">
+                  {course.modules?.sort((a,b) => a.order - b.order).map((module, idx) => (
+                    <AccordionItem key={module.id} value={`item-${idx}`} className="border-b last:border-0">
+                      <AccordionTrigger className="hover:no-underline py-4 font-bold text-lg">
+                        <span className="text-left">{idx + 1}. {module.title}</span>
+                      </AccordionTrigger>
+                      <AccordionContent>
+                        <ul className="space-y-3 pl-4">
+                          {module.lessons?.sort((a,b) => a.order - b.order).map((l) => (
+                            <li key={l.id} className="flex items-center gap-3 text-sm font-medium text-muted-foreground">
+                              <PlayCircle className="w-4 h-4 text-primary" />
+                              {l.title}
+                            </li>
+                          ))}
+                        </ul>
+                      </AccordionContent>
+                    </AccordionItem>
+                  ))}
+                </Accordion>
+              </div>
+            </div>
+
+            <div className="lg:col-span-8">
+              <div className="rounded-[2.5rem] overflow-hidden shadow-2xl bg-black aspect-video relative group border-8 border-white">
+                 <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent z-10" />
+                 <img 
+                   src={course.imageUrl || "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&q=80&w=1200"} 
+                   alt="Preview" 
+                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                 />
+                 <div className="absolute inset-0 flex items-center justify-center z-20">
+                   <div className="w-20 h-20 bg-[#10b981] rounded-full flex items-center justify-center shadow-2xl group-hover:scale-110 transition-all cursor-pointer">
+                     <PlayCircle className="w-10 h-10 text-white fill-white ml-1" />
+                   </div>
+                 </div>
               </div>
             </div>
           </div>
         </div>
       </div>
 
-      <div className="container-custom py-12">
-        <div className="grid lg:grid-cols-3 gap-12">
-          <div className="lg:col-span-2">
-            
-            {/* Curriculum */}
-            <h2 className="text-2xl font-bold font-display mb-6">Course Curriculum</h2>
-            <div className="border rounded-xl overflow-hidden bg-background">
-              <Accordion type="multiple" defaultValue={["item-0"]} className="w-full">
-                {course.modules?.sort((a,b) => a.order - b.order).map((module, index) => (
-                  <AccordionItem value={`item-${index}`} key={module.id} className="border-b last:border-0 px-4">
-                    <AccordionTrigger className="hover:no-underline py-4">
-                      <div className="flex flex-col items-start text-left">
-                        <span className="text-sm font-medium text-muted-foreground mb-1">Module {index + 1}</span>
-                        <span className="font-semibold text-lg">{module.title}</span>
-                      </div>
+      {/* FAQ Section */}
+      <div className="bg-[#fdfcf9] py-24">
+        <div className="container-custom">
+          <div className="grid lg:grid-cols-12 gap-16">
+            <div className="lg:col-span-4">
+              <h2 className="text-6xl font-display font-black leading-[1.1]">
+                Frequently Asked <br /> Questions
+              </h2>
+            </div>
+            <div className="lg:col-span-8">
+              <Accordion type="single" collapsible className="w-full">
+                {[
+                  { q: "How long will the course take me?", a: "Each course is self-paced. Most students complete the core material in 4-6 weeks." },
+                  { q: "Do I have to start at a certain date?", a: "No! You get instant access as soon as you enroll and can start whenever you like." },
+                  { q: "Will I have lifetime access?", a: "Yes! Once you purchase, you have lifetime access to the course and all future updates." },
+                  { q: "What if I am not satisfied?", a: "We offer a 30-day money-back guarantee. No questions asked." }
+                ].map((faq, i) => (
+                  <AccordionItem key={i} value={`faq-${i}`} className="border-b py-2">
+                    <AccordionTrigger className="hover:no-underline text-xl font-bold text-left py-6">
+                      {faq.q}
                     </AccordionTrigger>
-                    <AccordionContent className="pt-0 pb-4">
-                      <div className="space-y-1">
-                        {module.lessons?.sort((a,b) => a.order - b.order).map((lesson) => (
-                          <div 
-                            key={lesson.id} 
-                            className="flex items-center justify-between p-2 rounded-lg hover:bg-muted/50 transition-colors group"
-                          >
-                            <div className="flex items-center gap-3">
-                              {lesson.isFree || isEnrolled ? (
-                                <PlayCircle className="w-4 h-4 text-primary" />
-                              ) : (
-                                <Lock className="w-4 h-4 text-muted-foreground" />
-                              )}
-                              <span className={lesson.isFree || isEnrolled ? "text-foreground" : "text-muted-foreground"}>
-                                {lesson.title}
-                              </span>
-                            </div>
-                            {lesson.isFree && !isEnrolled && (
-                              <Badge variant="outline" className="text-xs">Preview</Badge>
-                            )}
-                          </div>
-                        ))}
-                        {(!module.lessons || module.lessons.length === 0) && (
-                          <p className="text-sm text-muted-foreground italic px-2">No lessons yet.</p>
-                        )}
-                      </div>
+                    <AccordionContent className="text-lg text-muted-foreground pb-6">
+                      {faq.a}
                     </AccordionContent>
                   </AccordionItem>
                 ))}
               </Accordion>
-            </div>
-
-            {/* What you'll learn */}
-            <div className="mt-12">
-              <h2 className="text-2xl font-bold font-display mb-6">What you'll learn</h2>
-              <div className="grid sm:grid-cols-2 gap-4">
-                {[
-                  "Master essential vocabulary", 
-                  "Understand basic grammar rules", 
-                  "Hold conversations with locals", 
-                  "Read and write in Kiswahili"
-                ].map((item, i) => (
-                  <div key={i} className="flex gap-3">
-                    <Check className="w-5 h-5 text-green-500 shrink-0" />
-                    <span className="text-sm">{item}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-
-          {/* Mobile Enroll Card (Shows below content on mobile) */}
-          <div className="lg:hidden">
-            <div className="bg-background rounded-2xl shadow-xl border border-border/50 p-6">
-              <div className="flex items-end justify-between mb-4">
-                 <span className="text-3xl font-bold text-primary">
-                  {course.price === 0 ? "Free" : `$${(course.price / 100).toFixed(2)}`}
-                </span>
-              </div>
-              <Button 
-                className="w-full h-11 text-base font-semibold"
-                onClick={handleEnroll}
-                disabled={isEnrolling || isCheckingEnrollment || isEnrolled}
-              >
-                {isEnrolled ? "Continue Learning" : (isEnrolling ? "Enrolling..." : "Enroll Now")}
-              </Button>
             </div>
           </div>
         </div>

@@ -12,56 +12,42 @@ interface CourseCardProps {
 export function CourseCard({ course }: CourseCardProps) {
   return (
     <Link href={`/courses/${course.id}`}>
-      <Card className="h-full flex flex-col overflow-hidden hover:shadow-xl hover:-translate-y-1 transition-all duration-300 border-border/50 cursor-pointer group">
-        <div className="relative aspect-video overflow-hidden bg-muted">
+      <Card className="h-full flex flex-col overflow-hidden border-none shadow-none hover:shadow-2xl hover:-translate-y-4 transition-all duration-700 cursor-pointer group bg-white rounded-[3rem]">
+        <div className="relative aspect-[16/11] overflow-hidden">
           <img 
             src={course.imageUrl || `https://images.unsplash.com/photo-1544947950-fa07a98d237f?auto=format&fit=crop&q=80&w=800`} 
             alt={course.title}
-            className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+            className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110"
           />
-          <div className="absolute top-2 right-2">
-            <Badge variant="secondary" className="bg-white/90 backdrop-blur text-foreground font-semibold shadow-sm">
-              {course.level.charAt(0).toUpperCase() + course.level.slice(1)}
+          <div className="absolute top-6 left-6">
+            <Badge className="bg-white/95 backdrop-blur text-black font-black px-5 py-2 rounded-full text-[10px] uppercase tracking-[0.2em] shadow-xl border-none">
+              {course.level}
             </Badge>
           </div>
         </div>
         
-        <CardHeader className="p-5 pb-2">
-          <h3 className="font-display font-bold text-xl line-clamp-2 group-hover:text-primary transition-colors">
+        <CardContent className="p-10 flex flex-col flex-1">
+          <h3 className="font-display font-black text-3xl mb-4 leading-[1.1] tracking-tight group-hover:text-[#9b4dff] transition-colors">
             {course.title}
           </h3>
-        </CardHeader>
-        
-        <CardContent className="p-5 pt-2 flex-1">
-          <p className="text-muted-foreground text-sm line-clamp-3 mb-4">
+          
+          <p className="text-[#6a6a6a] text-base line-clamp-2 mb-8 font-medium leading-relaxed">
             {course.description}
           </p>
           
-          <div className="flex items-center gap-4 text-xs text-muted-foreground font-medium">
-            <div className="flex items-center gap-1">
-              <BarChart className="w-3.5 h-3.5" />
-              <span>{course.level}</span>
+          <div className="mt-auto flex items-center justify-between pt-6 border-t border-gray-100">
+            <div className="flex flex-col">
+              <span className="text-[10px] uppercase tracking-[0.1em] font-black text-muted-foreground mb-1">Price</span>
+              <span className="font-black text-3xl text-[#10b981]">
+                {course.price === 0 ? "FREE" : `$${(course.price / 100).toFixed(0)}`}
+              </span>
             </div>
-            {/* These would be dynamic in a real app */}
-            <div className="flex items-center gap-1">
-              <Clock className="w-3.5 h-3.5" />
-              <span>4h 30m</span>
-            </div>
-            <div className="flex items-center gap-1">
-              <Users className="w-3.5 h-3.5" />
-              <span>1.2k</span>
-            </div>
+            
+            <Button size="lg" className="rounded-full bg-[#2d2d2d] hover:bg-[#9b4dff] text-white font-black px-8 h-14 transition-all duration-500 shadow-2xl shadow-black/10 text-lg">
+              Enroll Now
+            </Button>
           </div>
         </CardContent>
-        
-        <CardFooter className="p-5 pt-0 mt-auto flex items-center justify-between border-t border-border/50 bg-secondary/20 py-3">
-          <div className="font-bold text-lg text-primary">
-            {course.price === 0 ? "Free" : `$${(course.price / 100).toFixed(2)}`}
-          </div>
-          <Button size="sm" variant="ghost" className="text-primary hover:text-primary hover:bg-primary/10">
-            View Course
-          </Button>
-        </CardFooter>
       </Card>
     </Link>
   );

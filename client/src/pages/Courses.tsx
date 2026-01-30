@@ -21,44 +21,45 @@ export default function Courses() {
 
   return (
     <Layout>
-      <div className="bg-muted/30 py-12 border-b">
+      <div className="bg-[#98dfb6] py-24">
         <div className="container-custom">
-          <h1 className="text-4xl font-display font-bold mb-4">Course Catalog</h1>
-          <p className="text-muted-foreground text-lg max-w-2xl">
+          <h1 className="text-6xl md:text-8xl font-display font-black mb-8 leading-tight tracking-tight">Explore <br /> Courses</h1>
+          <p className="text-[#2d2d2d] text-xl md:text-2xl max-w-2xl font-bold leading-relaxed opacity-80">
             Browse our comprehensive collection of Swahili courses. From greetings to grammar, find the perfect path for your journey.
           </p>
         </div>
       </div>
 
-      <div className="container-custom py-12">
-        {/* Filters */}
-        <div className="flex flex-col md:flex-row gap-4 mb-8">
-          <div className="relative flex-1">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-            <Input 
-              placeholder="Search courses..." 
-              className="pl-10 h-11 bg-background"
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-            />
+      <div className="bg-[#fdfcf9] py-24">
+        <div className="container-custom">
+          {/* Filters */}
+          <div className="flex flex-col md:flex-row gap-6 mb-16 items-center">
+            <div className="relative flex-1 w-full">
+              <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" />
+              <Input 
+                placeholder="Search courses..." 
+                className="pl-12 h-16 bg-white border-2 border-black rounded-full text-lg font-bold shadow-xl shadow-black/5"
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+              />
+            </div>
+            <div className="w-full md:w-64">
+              <Select value={level} onValueChange={setLevel}>
+                <SelectTrigger className="h-16 bg-white border-2 border-black rounded-full text-lg font-bold shadow-xl shadow-black/5">
+                  <SelectValue placeholder="Filter by Level" />
+                </SelectTrigger>
+                <SelectContent className="rounded-2xl border-2 border-black font-bold">
+                  <SelectItem value="all">All Levels</SelectItem>
+                  <SelectItem value="beginner">Beginner</SelectItem>
+                  <SelectItem value="intermediate">Intermediate</SelectItem>
+                  <SelectItem value="advanced">Advanced</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
           </div>
-          <div className="w-full md:w-48">
-            <Select value={level} onValueChange={setLevel}>
-              <SelectTrigger className="h-11">
-                <SelectValue placeholder="Filter by Level" />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="all">All Levels</SelectItem>
-                <SelectItem value="beginner">Beginner</SelectItem>
-                <SelectItem value="intermediate">Intermediate</SelectItem>
-                <SelectItem value="advanced">Advanced</SelectItem>
-              </SelectContent>
-            </Select>
-          </div>
-        </div>
 
-        {/* Grid */}
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+          {/* Grid */}
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-10">
           {isLoading ? (
             Array(8).fill(0).map((_, i) => (
               <div key={i} className="space-y-4">

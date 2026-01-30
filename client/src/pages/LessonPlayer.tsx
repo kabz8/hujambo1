@@ -80,16 +80,26 @@ export default function LessonPlayer() {
           <div className="flex-1 p-4 md:p-8 max-w-5xl mx-auto w-full">
             
             {/* Video Player Container */}
-            <div className="aspect-video bg-black rounded-xl overflow-hidden shadow-lg border border-border/50 relative mb-6">
+            <div className="aspect-video bg-black rounded-[2.5rem] overflow-hidden shadow-[0_40px_100px_-20px_rgba(0,0,0,0.5)] border-[12px] border-black relative mb-12">
               {lesson.videoUrl ? (
-                <ReactPlayer
-                  url={lesson.videoUrl}
-                  width="100%"
-                  height="100%"
-                  controls
-                  onEnded={() => handleComplete(true)}
-                  // If it's a Loom URL, ReactPlayer handles it automatically!
-                />
+                lesson.videoUrl.includes('loom.com') ? (
+                  <iframe
+                    src={lesson.videoUrl.replace('/share/', '/embed/')}
+                    frameBorder="0"
+                    webkitallowfullscreen
+                    mozallowfullscreen
+                    allowfullscreen
+                    className="absolute top-0 left-0 w-full h-full"
+                  ></iframe>
+                ) : (
+                  <ReactPlayer
+                    url={lesson.videoUrl}
+                    width="100%"
+                    height="100%"
+                    controls
+                    onEnded={() => handleComplete(true)}
+                  />
+                )
               ) : (
                 <div className="absolute inset-0 flex items-center justify-center flex-col gap-4 text-white/50">
                   <PlayCircle className="w-16 h-16" />
