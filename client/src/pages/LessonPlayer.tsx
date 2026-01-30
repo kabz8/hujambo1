@@ -86,9 +86,7 @@ export default function LessonPlayer() {
                   <iframe
                     src={lesson.videoUrl.replace('/share/', '/embed/').split('?')[0] + "?hide_owner=true&hide_share=true&hide_title=true&hide_embed_reveal=true"}
                     frameBorder="0"
-                    webkitallowfullscreen
-                    mozallowfullscreen
-                    allowfullscreen
+                    allowFullScreen
                     className="absolute top-0 left-0 w-full h-full"
                   ></iframe>
                 ) : (

@@ -242,7 +242,6 @@ export default function CourseEditor() {
                             <Input 
                               name="videoUrl" 
                               placeholder="https://www.loom.com/share/..." 
-                              defaultValue={lesson?.videoUrl || ""}
                             />
                             <p className="text-[10px] text-muted-foreground">
                               Loom AI integration: Paste the share link, and we'll handle the embedding and player optimizations.
