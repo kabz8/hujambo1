@@ -65,6 +65,11 @@ export default function AuthPage({ mode }: { mode: "login" | "signup" }) {
           <CardContent>
             <Form {...form}>
               <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+                <div className="bg-muted/30 p-4 rounded-lg text-sm mb-4">
+                  <p className="font-semibold mb-1">Demo Admin Credentials:</p>
+                  <p>Email: <code className="bg-muted px-1 rounded">instructor@hujambo.com</code></p>
+                  <p>Password: <code className="bg-muted px-1 rounded">password123</code></p>
+                </div>
                 {mode === "signup" && (
                   <div className="grid grid-cols-2 gap-4">
                     <FormField

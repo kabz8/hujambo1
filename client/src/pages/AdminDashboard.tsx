@@ -54,9 +54,9 @@ export default function AdminDashboard() {
         {/* Stats Grid */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
           {[
-            { label: "Total Students", value: "1,240", icon: Users, color: "text-blue-500 bg-blue-500/10" },
+            { label: "Total Students", value: "150+", icon: Users, color: "text-blue-500 bg-blue-500/10" },
             { label: "Active Courses", value: courses?.length || 0, icon: BookOpen, color: "text-primary bg-primary/10" },
-            { label: "Revenue", value: "$12,450", icon: BarChart3, color: "text-green-500 bg-green-500/10" },
+            { label: "Revenue", value: "$450", icon: BarChart3, color: "text-green-500 bg-green-500/10" },
           ].map((stat, i) => (
             <div key={i} className="bg-background p-6 rounded-xl border border-border/50 shadow-sm flex items-center gap-4">
               <div className={`w-12 h-12 rounded-lg flex items-center justify-center ${stat.color}`}>

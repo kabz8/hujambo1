@@ -15,7 +15,7 @@ export function CourseCard({ course }: CourseCardProps) {
       <Card className="h-full flex flex-col overflow-hidden border-none shadow-none hover:shadow-2xl hover:-translate-y-4 transition-all duration-700 cursor-pointer group bg-white rounded-[3rem]">
         <div className="relative aspect-[16/11] overflow-hidden">
           <img 
-            src={course.imageUrl || `https://images.unsplash.com/photo-1544947950-fa07a98d237f?auto=format&fit=crop&q=80&w=800`} 
+            src={course.imageUrl || `https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&q=80&w=800`} 
             alt={course.title}
             className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110"
           />
