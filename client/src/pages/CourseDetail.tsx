@@ -75,9 +75,10 @@ export default function CourseDetail() {
               <span className="text-lg md:text-2xl font-black text-primary">${(course.price / 100).toFixed(0)}</span>
             </div>
             <Button 
-              className="rounded-full bg-[#9b4dff] hover:bg-[#8a3ff2] text-white px-6 font-bold h-10 md:h-12 text-sm md:text-base shadow-lg shadow-purple-500/20"
+              className="rounded-full px-6 font-bold h-10 md:h-12 text-sm md:text-base shadow-lg"
               onClick={handleEnroll}
               disabled={isEnrolling}
+              variant="default"
             >
               {isEnrolled ? "Continue Learning" : "Buy Now!"}
             </Button>
@@ -97,8 +98,8 @@ export default function CourseDetail() {
               </h1>
               
               <div className="flex gap-4 font-black tracking-widest text-xs uppercase">
-                <span className="text-[#9b4dff]">Total Value: ${(course.price / 100 * 1.5).toFixed(0)}</span>
-                <span className="text-[#10b981]">Your Price: ${(course.price / 100).toFixed(2)}</span>
+                <span className="text-primary">Total Value: ${(course.price / 100 * 1.5).toFixed(0)}</span>
+                <span className="text-green-600">Your Price: ${(course.price / 100).toFixed(2)}</span>
               </div>
 
               <p className="text-lg md:text-xl text-[#4a4a4a] leading-relaxed max-w-xl font-medium">
@@ -107,8 +108,9 @@ export default function CourseDetail() {
 
               <div className="flex flex-wrap gap-4 pt-4">
                 <Button 
-                  className="rounded-full bg-[#9b4dff] hover:bg-[#8a3ff2] text-white px-10 h-14 text-lg font-black shadow-xl shadow-purple-500/30"
+                  className="rounded-full px-10 h-14 text-lg font-black shadow-xl"
                   onClick={handleEnroll}
+                  variant="default"
                 >
                   {isEnrolled ? "Continue Learning" : "Buy Now!"}
                 </Button>
@@ -206,7 +208,7 @@ export default function CourseDetail() {
                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                  />
                  <div className="absolute inset-0 flex items-center justify-center z-20">
-                   <div className="w-20 h-20 bg-[#10b981] rounded-full flex items-center justify-center shadow-2xl group-hover:scale-110 transition-all cursor-pointer">
+                   <div className="w-20 h-20 bg-primary rounded-full flex items-center justify-center shadow-2xl group-hover:scale-110 transition-all cursor-pointer">
                      <PlayCircle className="w-10 h-10 text-white fill-white ml-1" />
                    </div>
                  </div>
