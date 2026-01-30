@@ -20,16 +20,16 @@ export default function Courses() {
 
   return (
     <Layout>
-      <div className="bg-[#98dfb6] py-24">
+      <div className="bg-primary/20 py-24">
         <div className="container-custom">
           <h1 className="text-6xl md:text-8xl font-display font-black mb-8 leading-tight tracking-tight">Explore <br /> Courses</h1>
-          <p className="text-[#2d2d2d] text-xl md:text-2xl max-w-2xl font-bold leading-relaxed opacity-80">
+          <p className="text-foreground text-xl md:text-2xl max-w-2xl font-bold leading-relaxed opacity-80">
             Browse our comprehensive collection of Swahili courses. From greetings to grammar, find the perfect path for your journey.
           </p>
         </div>
       </div>
 
-      <div className="bg-[#fdfcf9] py-24">
+      <div className="bg-background py-24">
         <div className="container-custom">
           {/* Filters */}
           <div className="flex flex-col md:flex-row gap-6 mb-16 items-center">
@@ -37,17 +37,17 @@ export default function Courses() {
               <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" />
               <Input 
                 placeholder="Search courses..." 
-                className="pl-12 h-16 bg-white border-2 border-black rounded-full text-lg font-bold shadow-xl shadow-black/5"
+                className="pl-12 h-16 bg-card border-2 border-border rounded-full text-lg font-bold shadow-xl shadow-black/5"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
               />
             </div>
             <div className="w-full md:w-64">
               <Select value={level} onValueChange={setLevel}>
-                <SelectTrigger className="h-16 bg-white border-2 border-black rounded-full text-lg font-bold shadow-xl shadow-black/5">
+                <SelectTrigger className="h-16 bg-card border-2 border-border rounded-full text-lg font-bold shadow-xl shadow-black/5">
                   <SelectValue placeholder="Filter by Level" />
                 </SelectTrigger>
-                <SelectContent className="rounded-2xl border-2 border-black font-bold">
+                <SelectContent className="rounded-2xl border-2 border-border font-bold">
                   <SelectItem value="all">All Levels</SelectItem>
                   <SelectItem value="beginner">Beginner</SelectItem>
                   <SelectItem value="intermediate">Intermediate</SelectItem>
@@ -81,7 +81,7 @@ export default function Courses() {
                 <Button 
                   variant="outline" 
                   onClick={() => { setSearch(""); setLevel("all"); }}
-                  className="rounded-full border-2 border-black font-black"
+                  className="rounded-full border-2 border-border font-black"
                 >
                   Clear all filters
                 </Button>
