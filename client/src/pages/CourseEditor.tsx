@@ -16,6 +16,7 @@ import { insertCourseSchema, type InsertCourse } from "@shared/schema";
 import { Loader2, ArrowLeft, Plus, Video, Trash2, GripVertical } from "lucide-react";
 import { useState, useEffect } from "react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import { apiRequest } from "@/lib/queryClient";
 
 // Schema for the form - needs to handle coercion
 const formSchema = insertCourseSchema.extend({
@@ -35,6 +36,7 @@ export default function CourseEditor() {
   const { mutate: createLesson } = useCreateLesson();
   
   const { toast } = useToast();
+  const [isUploading, setIsUploading] = useState(false);
   
   const form = useForm<InsertCourse>({
     resolver: zodResolver(formSchema),
@@ -140,9 +142,47 @@ export default function CourseEditor() {
             </div>
 
             <div className="space-y-2">
-              <Label>Cover Image URL</Label>
-              <Input {...form.register("imageUrl")} placeholder="https://..." />
-              <p className="text-xs text-muted-foreground">Use a URL from Unsplash or your own hosting.</p>
+              <Label>Cover Image</Label>
+              <div className="flex flex-col gap-4">
+                {form.watch("imageUrl") && (
+                  <div className="relative w-full aspect-video rounded-xl overflow-hidden border">
+                    <img 
+                      src={form.watch("imageUrl")!} 
+                      alt="Preview" 
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
+                )}
+                <div className="flex items-center gap-4">
+                  <Input 
+                    type="file" 
+                    accept="image/*" 
+                    onChange={async (e) => {
+                      const file = e.target.files?.[0];
+                      if (!file) return;
+
+                      const formData = new FormData();
+                      formData.append("file", file);
+
+                      try {
+                        setIsUploading(true);
+                        const res = await apiRequest("POST", "/api/upload", formData);
+                        const { url } = await res.json();
+                        form.setValue("imageUrl", url);
+                        toast({ title: "Image uploaded successfully" });
+                      } catch (err) {
+                        toast({ title: "Upload failed", variant: "destructive" });
+                      } finally {
+                        setIsUploading(false);
+                      }
+                    }} 
+                    disabled={isUploading}
+                  />
+                  {isUploading && <Loader2 className="w-5 h-5 animate-spin" />}
+                </div>
+                <Input {...form.register("imageUrl")} placeholder="Or paste image URL (https://...)" />
+              </div>
+              <p className="text-xs text-muted-foreground">Upload a cover image or use a URL from Unsplash.</p>
             </div>
 
             <div className="flex items-center justify-between p-4 bg-muted/30 rounded-lg">
