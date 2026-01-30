@@ -3,7 +3,7 @@ import { useCourses } from "@/hooks/use-courses";
 import { CourseCard } from "@/components/CourseCard";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
-import { Search, Filter } from "lucide-react";
+import { Search } from "lucide-react";
 import { useState } from "react";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -12,7 +12,6 @@ export default function Courses() {
   const [search, setSearch] = useState("");
   const [level, setLevel] = useState<string>("all");
   
-  // In a real app, we'd debounce the search input
   const { data: courses, isLoading } = useCourses({ 
     search: search || undefined,
     level: level !== "all" ? level as any : undefined,
@@ -60,34 +59,35 @@ export default function Courses() {
 
           {/* Grid */}
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-10">
-          {isLoading ? (
-            Array(8).fill(0).map((_, i) => (
-              <div key={i} className="space-y-4">
-                <Skeleton className="h-48 w-full rounded-xl" />
-                <Skeleton className="h-4 w-3/4" />
-                <Skeleton className="h-4 w-1/2" />
+            {isLoading ? (
+              Array(6).fill(0).map((_, i) => (
+                <div key={i} className="space-y-4">
+                  <Skeleton className="h-64 w-full rounded-[3rem]" />
+                  <Skeleton className="h-8 w-3/4 rounded-full" />
+                  <Skeleton className="h-4 w-1/2 rounded-full" />
+                </div>
+              ))
+            ) : courses && courses.length > 0 ? (
+              courses.map((course) => (
+                <CourseCard key={course.id} course={course} />
+              ))
+            ) : (
+              <div className="col-span-full text-center py-24 bg-muted/20 rounded-[3rem] border-2 border-dashed border-muted">
+                <div className="mx-auto w-12 h-12 bg-muted rounded-full flex items-center justify-center mb-4">
+                  <Search className="w-6 h-6 text-muted-foreground" />
+                </div>
+                <h3 className="font-black text-2xl mb-2">No courses found</h3>
+                <p className="text-muted-foreground font-medium mb-6">Try adjusting your search or filters.</p>
+                <Button 
+                  variant="outline" 
+                  onClick={() => { setSearch(""); setLevel("all"); }}
+                  className="rounded-full border-2 border-black font-black"
+                >
+                  Clear all filters
+                </Button>
               </div>
-            ))
-          ) : courses && courses.length > 0 ? (
-            courses.map((course) => (
-              <CourseCard key={course.id} course={course} />
-            ))
-          ) : (
-            <div className="col-span-full text-center py-24 bg-muted/20 rounded-2xl border-2 border-dashed border-muted">
-              <div className="mx-auto w-12 h-12 bg-muted rounded-full flex items-center justify-center mb-4">
-                <Search className="w-6 h-6 text-muted-foreground" />
-              </div>
-              <h3 className="font-semibold text-lg mb-1">No courses found</h3>
-              <p className="text-muted-foreground">Try adjusting your search or filters.</p>
-              <Button 
-                variant="link" 
-                onClick={() => { setSearch(""); setLevel("all"); }}
-                className="mt-2 text-primary"
-              >
-                Clear all filters
-              </Button>
-            </div>
-          )}
+            )}
+          </div>
         </div>
       </div>
     </Layout>
