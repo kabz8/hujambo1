@@ -169,14 +169,23 @@ export default function CourseEditor() {
                       try {
                         setIsUploading(true);
                         const res = await apiRequest("POST", "/api/upload", formData);
+                        
+                        // Handle non-OK responses
                         if (!res.ok) {
                           const errorData = await res.json();
-                          throw new Error(errorData.message || "Upload failed");
+                          throw new Error(errorData.message || `Upload failed with status ${res.status}`);
                         }
-                        const { url } = await res.json();
-                        form.setValue("imageUrl", url);
+                        
+                        // Parse the successful response
+                        const data = await res.json();
+                        if (!data.url) {
+                          throw new Error("No URL returned from server");
+                        }
+                        
+                        form.setValue("imageUrl", data.url);
                         toast({ title: "Image uploaded successfully" });
                       } catch (err: any) {
+                        console.error("[upload] Client error:", err);
                         toast({ 
                           title: "Upload failed", 
                           description: err.message,

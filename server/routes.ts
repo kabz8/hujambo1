@@ -129,7 +129,13 @@ export async function registerRoutes(
     res.json(req.user || null);
   });
 
-  app.post("/api/upload", isAuthenticated, upload.single("file"), (req, res) => {
+  app.post("/api/upload", (req, res, next) => {
+    // Custom auth check for upload
+    if (!req.isAuthenticated()) {
+      return res.status(401).json({ message: "Unauthorized" });
+    }
+    next();
+  }, upload.single("file"), (req, res) => {
     console.log("[upload] Received upload request", {
       file: req.file ? {
         filename: req.file.filename,
