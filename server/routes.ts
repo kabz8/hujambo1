@@ -1,7 +1,6 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
-import { setupAuth, registerAuthRoutes, isAuthenticated } from "./replit_integrations/auth";
 import { api, errorSchemas } from "@shared/routes";
 import { z } from "zod";
 
@@ -16,22 +15,29 @@ import multer from "multer";
 import path from "path";
 import fs from "fs";
 
-const uploadDir = path.join(process.cwd(), "uploads");
-if (!fs.existsSync(uploadDir)) {
-  fs.mkdirSync(uploadDir);
-}
-
-const storage_multer = multer.diskStorage({
-  destination: function (req, file, cb) {
-    cb(null, 'uploads/')
-  },
-  filename: function (req, file, cb) {
-    const uniqueSuffix = Date.now() + '-' + Math.round(Math.random() * 1E9)
-    cb(null, file.fieldname + '-' + uniqueSuffix + path.extname(file.originalname))
-  }
-})
-
-const upload = multer({ storage: storage_multer });
+// On Vercel (serverless), filesystem is read-only — use memory storage. Otherwise disk.
+const upload =
+  process.env.VERCEL !== undefined
+    ? multer({ storage: multer.memoryStorage() })
+    : (() => {
+        const uploadDir = path.join(process.cwd(), "uploads");
+        if (!fs.existsSync(uploadDir)) fs.mkdirSync(uploadDir);
+        return multer({
+          storage: multer.diskStorage({
+            destination: (_req, _file, cb) => cb(null, "uploads/"),
+            filename: (_req, file, cb) =>
+              cb(
+                null,
+                file.fieldname +
+                  "-" +
+                  Date.now() +
+                  "-" +
+                  Math.round(Math.random() * 1e9) +
+                  path.extname(file.originalname),
+              ),
+          }),
+        });
+      })();
 
 const scryptAsync = promisify(scrypt.scrypt);
 
@@ -41,7 +47,13 @@ async function comparePasswords(supplied: string, stored: string) {
   return buf.toString("hex") === hashed;
 }
 
-import express from "express";
+import express, { type Request, type Response, type NextFunction } from "express";
+
+// Local auth only (Vercel-compatible). Replit OIDC is in replit_integrations/auth.
+function isAuthenticated(req: Request, res: Response, next: NextFunction) {
+  if (req.isAuthenticated()) return next();
+  res.status(401).json({ message: "Unauthorized" });
+}
 
 export async function registerRoutes(
   httpServer: Server,
@@ -160,17 +172,12 @@ export async function registerRoutes(
     res.json({ url: filePath });
   });
 
-  // Serve uploads directory
-  app.use('/uploads', express.static(path.join(process.cwd(), 'uploads')));
-
-  // Simplified isAuthenticated for custom auth
-  const isAuthed = (req: any, res: any, next: any) => {
-    if (req.isAuthenticated()) return next();
-    res.status(401).json({ message: "Unauthorized" });
-  };
+  // Serve uploads directory (skip on Vercel — serverless has no persistent disk)
+  if (process.env.VERCEL === undefined) {
+    app.use("/uploads", express.static(path.join(process.cwd(), "uploads")));
+  }
 
   // === Public Routes ===
-  // ... rest of routes using isAuthed instead of isAuthenticated if needed
 
   // List Courses
   app.get(api.courses.list.path, async (req, res) => {

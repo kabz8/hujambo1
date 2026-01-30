@@ -55,7 +55,14 @@ export default function CourseDetail() {
   };
 
   const isEnrolled = enrollment?.isEnrolled;
-  const totalLessons = course.modules?.reduce((acc, mod) => acc + (mod.lessons?.length || 0), 0) || 0;
+  const getLoomEmbedUrl = (url: string) => {
+    if (!url) return null;
+    const loomId = url.split("/").pop();
+    if (!loomId) return null;
+    return `https://www.loom.com/embed/${loomId}`;
+  };
+
+  const loomEmbedUrl = getLoomEmbedUrl(course.modules?.[0]?.lessons?.[0]?.videoUrl || "");
   const instructorName = course.instructorId ? "Mwalimu Juma" : "Lead Instructor";
   const instructorRole = "Lead Instructor";
   const instructorImage = "https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&q=80&w=200";
@@ -201,17 +208,30 @@ export default function CourseDetail() {
 
             <div className="lg:col-span-8">
               <div className="rounded-[2.5rem] overflow-hidden shadow-2xl bg-black aspect-video relative group border-8 border-white">
-                 <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent z-10" />
-                 <img 
-                   src={course.imageUrl || "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&q=80&w=1200"} 
-                   alt="Preview" 
-                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                 />
-                 <div className="absolute inset-0 flex items-center justify-center z-20">
-                   <div className="w-20 h-20 bg-primary rounded-full flex items-center justify-center shadow-2xl group-hover:scale-110 transition-all cursor-pointer">
-                     <PlayCircle className="w-10 h-10 text-white fill-white ml-1" />
-                   </div>
-                 </div>
+                {loomEmbedUrl ? (
+                  <iframe 
+                    src={loomEmbedUrl} 
+                    frameBorder="0" 
+                    webkitallowfullscreen="true" 
+                    mozallowfullscreen="true" 
+                    allowFullScreen={true}
+                    className="absolute inset-0 w-full h-full"
+                  ></iframe>
+                ) : (
+                  <>
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent z-10" />
+                    <img 
+                      src={course.imageUrl || "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&q=80&w=1200"} 
+                      alt="Preview" 
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                    />
+                    <div className="absolute inset-0 flex items-center justify-center z-20">
+                      <div className="w-20 h-20 bg-primary rounded-full flex items-center justify-center shadow-2xl group-hover:scale-110 transition-all cursor-pointer">
+                        <PlayCircle className="w-10 h-10 text-white fill-white ml-1" />
+                      </div>
+                    </div>
+                  </>
+                )}
               </div>
             </div>
           </div>
