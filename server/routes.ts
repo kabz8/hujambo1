@@ -203,7 +203,7 @@ export async function registerRoutes(
     const courseId = parseInt(req.params.courseId);
     if (isNaN(courseId)) return res.status(400).json({ message: "Invalid course ID" });
 
-    const userId = req.user.claims.sub as string;
+    const userId = req.user.id;
     
     // Check if already enrolled
     const existing = await storage.getEnrollment(userId, courseId);
@@ -217,7 +217,7 @@ export async function registerRoutes(
     const courseId = parseInt(req.params.courseId);
     if (isNaN(courseId)) return res.status(400).json({ message: "Invalid course ID" });
 
-    const userId = req.user.claims.sub as string;
+    const userId = req.user.id;
     const enrollment = await storage.getEnrollment(userId, courseId);
     
     res.json({ isEnrolled: !!enrollment });
@@ -228,7 +228,7 @@ export async function registerRoutes(
     const lessonId = parseInt(req.params.lessonId);
     if (isNaN(lessonId)) return res.status(400).json({ message: "Invalid lesson ID" });
 
-    const userId = req.user.claims.sub as string;
+    const userId = req.user.id;
     const input = req.body; // validated by route definition logic ideally, but here manual
     
     await storage.updateProgress(userId, lessonId, input);
@@ -243,7 +243,7 @@ export async function registerRoutes(
   app.post(api.courses.create.path, isAuthenticated, async (req: any, res) => {
     try {
       const input = api.courses.create.input.parse(req.body);
-      const course = await storage.createCourse({ ...input, instructorId: req.user.claims.sub });
+      const course = await storage.createCourse({ ...input, instructorId: req.user.id });
       res.status(201).json(course);
     } catch (err) {
        if (err instanceof z.ZodError) {
