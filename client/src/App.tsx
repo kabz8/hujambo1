@@ -11,6 +11,7 @@ import LessonPlayer from "@/pages/LessonPlayer";
 import AdminDashboard from "@/pages/AdminDashboard";
 import CourseEditor from "@/pages/CourseEditor";
 import AuthPage from "@/pages/AuthPage";
+import Contact from "@/pages/Contact";
 
 function Router() {
   return (
@@ -18,6 +19,7 @@ function Router() {
       <Route path="/" component={Home} />
       <Route path="/courses" component={Courses} />
       <Route path="/courses/:id" component={CourseDetail} />
+      <Route path="/contact" component={Contact} />
       <Route path="/login">
         <AuthPage mode="login" />
       </Route>
