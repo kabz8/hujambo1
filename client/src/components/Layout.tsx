@@ -47,14 +47,14 @@ export function Layout({ children }: { children: React.ReactNode }) {
     <div className="min-h-screen flex flex-col bg-background font-sans transition-colors duration-300">
       {/* Navbar */}
       <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-        <div className="container-custom flex h-16 items-center justify-between">
+        <div className="container-custom flex h-24 items-center justify-between">
           <div className="flex items-center gap-8">
             <Link href="/">
               <div className="flex items-center gap-2 cursor-pointer">
                 <img 
                   src={theme === "light" ? logoLight : logoDark} 
                   alt="Hu-Jambo" 
-                  className="h-10 w-auto"
+                  className="h-16 md:h-20 w-auto object-contain"
                 />
               </div>
             </Link>
@@ -169,7 +169,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
             <img 
               src={theme === "light" ? logoLight : logoDark} 
               alt="Hu-Jambo" 
-              className="h-8 w-auto"
+              className="h-16 md:h-20 w-auto object-contain"
             />
           </div>
           <p className="text-sm text-muted-foreground max-w-md mx-auto mb-8">
