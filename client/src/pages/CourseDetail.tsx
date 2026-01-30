@@ -56,9 +56,9 @@ export default function CourseDetail() {
 
   const isEnrolled = enrollment?.isEnrolled;
   const totalLessons = course.modules?.reduce((acc, mod) => acc + (mod.lessons?.length || 0), 0) || 0;
-  const instructorName = course.instructor ? `${course.instructor.firstName} ${course.instructor.lastName}` : "Sarah Johnson";
+  const instructorName = course.instructorId ? "Mwalimu Juma" : "Lead Instructor";
   const instructorRole = "Lead Instructor";
-  const instructorImage = course.instructor?.profileImageUrl || "https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&q=80&w=200";
+  const instructorImage = "https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&q=80&w=200";
 
   return (
     <Layout>
