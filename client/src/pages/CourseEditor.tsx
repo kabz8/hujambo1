@@ -169,11 +169,19 @@ export default function CourseEditor() {
                       try {
                         setIsUploading(true);
                         const res = await apiRequest("POST", "/api/upload", formData);
+                        if (!res.ok) {
+                          const errorData = await res.json();
+                          throw new Error(errorData.message || "Upload failed");
+                        }
                         const { url } = await res.json();
                         form.setValue("imageUrl", url);
                         toast({ title: "Image uploaded successfully" });
-                      } catch (err) {
-                        toast({ title: "Upload failed", variant: "destructive" });
+                      } catch (err: any) {
+                        toast({ 
+                          title: "Upload failed", 
+                          description: err.message,
+                          variant: "destructive" 
+                        });
                       } finally {
                         setIsUploading(false);
                       }
