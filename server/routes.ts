@@ -135,7 +135,15 @@ export async function registerRoutes(
       return res.status(401).json({ message: "Unauthorized" });
     }
     next();
-  }, upload.single("file"), (req, res) => {
+  }, (req, res, next) => {
+    upload.single("file")(req, res, (err) => {
+      if (err) {
+        console.error("[upload] Multer error:", err);
+        return res.status(400).json({ message: err.message || "File upload error" });
+      }
+      next();
+    });
+  }, (req, res) => {
     console.log("[upload] Received upload request", {
       file: req.file ? {
         filename: req.file.filename,

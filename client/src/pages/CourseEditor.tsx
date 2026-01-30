@@ -168,16 +168,20 @@ export default function CourseEditor() {
 
                       try {
                         setIsUploading(true);
-                        const res = await apiRequest("POST", "/api/upload", formData);
                         
-                        // Handle non-OK responses
-                        if (!res.ok) {
-                          const errorData = await res.json();
-                          throw new Error(errorData.message || `Upload failed with status ${res.status}`);
+                        // We use fetch directly here because apiRequest might not handle 
+                        // multipart/form-data correctly if it tries to stringify it
+                        const response = await fetch("/api/upload", {
+                          method: "POST",
+                          body: formData,
+                        });
+                        
+                        if (!response.ok) {
+                          const errorData = await response.json();
+                          throw new Error(errorData.message || `Upload failed with status ${response.status}`);
                         }
                         
-                        // Parse the successful response
-                        const data = await res.json();
+                        const data = await response.json();
                         if (!data.url) {
                           throw new Error("No URL returned from server");
                         }
