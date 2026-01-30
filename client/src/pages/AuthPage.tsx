@@ -85,7 +85,7 @@ export default function AuthPage({ mode }: { mode: "login" | "signup" }) {
                         <FormItem>
                           <FormLabel>First Name</FormLabel>
                           <FormControl>
-                            <Input placeholder="Juma" {...field} />
+                            <Input placeholder="Juma" {...field} value={field.value ?? ""} />
                           </FormControl>
                           <FormMessage />
                         </FormItem>
@@ -98,7 +98,7 @@ export default function AuthPage({ mode }: { mode: "login" | "signup" }) {
                         <FormItem>
                           <FormLabel>Last Name</FormLabel>
                           <FormControl>
-                            <Input placeholder="Mosi" {...field} />
+                            <Input placeholder="Mosi" {...field} value={field.value ?? ""} />
                           </FormControl>
                           <FormMessage />
                         </FormItem>

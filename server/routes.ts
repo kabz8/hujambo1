@@ -41,6 +41,8 @@ async function comparePasswords(supplied: string, stored: string) {
   return buf.toString("hex") === hashed;
 }
 
+import express from "express";
+
 export async function registerRoutes(
   httpServer: Server,
   app: Express
@@ -136,7 +138,6 @@ export async function registerRoutes(
   });
 
   // Serve uploads directory
-  const express = require('express');
   app.use('/uploads', express.static(path.join(process.cwd(), 'uploads')));
 
   // Simplified isAuthenticated for custom auth
@@ -187,7 +188,7 @@ export async function registerRoutes(
     const courseId = parseInt(req.params.courseId);
     if (isNaN(courseId)) return res.status(400).json({ message: "Invalid course ID" });
 
-    const userId = req.user.claims.sub;
+    const userId = req.user.claims.sub as string;
     
     // Check if already enrolled
     const existing = await storage.getEnrollment(userId, courseId);
@@ -201,7 +202,7 @@ export async function registerRoutes(
     const courseId = parseInt(req.params.courseId);
     if (isNaN(courseId)) return res.status(400).json({ message: "Invalid course ID" });
 
-    const userId = req.user.claims.sub;
+    const userId = req.user.claims.sub as string;
     const enrollment = await storage.getEnrollment(userId, courseId);
     
     res.json({ isEnrolled: !!enrollment });
@@ -212,7 +213,7 @@ export async function registerRoutes(
     const lessonId = parseInt(req.params.lessonId);
     if (isNaN(lessonId)) return res.status(400).json({ message: "Invalid lesson ID" });
 
-    const userId = req.user.claims.sub;
+    const userId = req.user.claims.sub as string;
     const input = req.body; // validated by route definition logic ideally, but here manual
     
     await storage.updateProgress(userId, lessonId, input);
