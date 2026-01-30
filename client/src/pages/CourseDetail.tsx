@@ -56,6 +56,9 @@ export default function CourseDetail() {
 
   const isEnrolled = enrollment?.isEnrolled;
   const totalLessons = course.modules?.reduce((acc, mod) => acc + (mod.lessons?.length || 0), 0) || 0;
+  const instructorName = course.instructor ? `${course.instructor.firstName} ${course.instructor.lastName}` : "Sarah Johnson";
+  const instructorRole = "Lead Instructor";
+  const instructorImage = course.instructor?.profileImageUrl || "https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&q=80&w=200";
 
   return (
     <Layout>
@@ -68,15 +71,15 @@ export default function CourseDetail() {
           </div>
           <div className="flex items-center gap-4">
             <div className="flex items-baseline gap-2">
-              <span className="text-muted-foreground line-through text-sm font-medium">$599</span>
-              <span className="text-lg md:text-2xl font-black text-primary">$199</span>
+              <span className="text-muted-foreground line-through text-sm font-medium">${(course.price / 100 * 1.5).toFixed(0)}</span>
+              <span className="text-lg md:text-2xl font-black text-primary">${(course.price / 100).toFixed(0)}</span>
             </div>
             <Button 
               className="rounded-full bg-[#9b4dff] hover:bg-[#8a3ff2] text-white px-6 font-bold h-10 md:h-12 text-sm md:text-base shadow-lg shadow-purple-500/20"
               onClick={handleEnroll}
               disabled={isEnrolling}
             >
-              Buy Now!
+              {isEnrolled ? "Continue Learning" : "Buy Now!"}
             </Button>
           </div>
         </div>
@@ -94,8 +97,8 @@ export default function CourseDetail() {
               </h1>
               
               <div className="flex gap-4 font-black tracking-widest text-xs uppercase">
-                <span className="text-[#9b4dff]">Total Value: $599</span>
-                <span className="text-[#10b981]">Your Price: $199.00</span>
+                <span className="text-[#9b4dff]">Total Value: ${(course.price / 100 * 1.5).toFixed(0)}</span>
+                <span className="text-[#10b981]">Your Price: ${(course.price / 100).toFixed(2)}</span>
               </div>
 
               <p className="text-lg md:text-xl text-[#4a4a4a] leading-relaxed max-w-xl font-medium">
@@ -107,7 +110,7 @@ export default function CourseDetail() {
                   className="rounded-full bg-[#9b4dff] hover:bg-[#8a3ff2] text-white px-10 h-14 text-lg font-black shadow-xl shadow-purple-500/30"
                   onClick={handleEnroll}
                 >
-                  Buy Now!
+                  {isEnrolled ? "Continue Learning" : "Buy Now!"}
                 </Button>
                 <Button variant="outline" className="rounded-full border-2 border-black bg-transparent px-8 h-14 text-lg font-black hover:bg-black hover:text-white transition-all gap-2">
                   <PlayCircle className="w-5 h-5" />
@@ -118,12 +121,11 @@ export default function CourseDetail() {
 
             <div className="relative">
               <div className="relative z-10 rounded-[2.5rem] overflow-hidden shadow-[0_40px_100px_-20px_rgba(0,0,0,0.3)] border-[12px] border-black aspect-[16/10] bg-white">
-                {course.modules?.[0]?.lessons?.[0]?.videoUrl ? (
-                  <iframe
-                    src={course.modules[0].lessons[0].videoUrl.replace('/share/', '/embed/')}
-                    frameBorder="0"
-                    allowFullScreen
-                    className="absolute inset-0 w-full h-full"
+                {course.imageUrl ? (
+                  <img 
+                    src={course.imageUrl} 
+                    alt={course.title}
+                    className="w-full h-full object-cover"
                   />
                 ) : (
                   <div className="absolute inset-0 flex items-center justify-center bg-[#1a1a1a] text-white/20">

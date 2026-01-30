@@ -180,4 +180,4 @@ export type InsertReview = z.infer<typeof insertReviewSchema>;
 
 // API Types
 export type CourseWithInstructor = Course & { instructor?: User };
-export type CourseWithModules = Course & { modules: (Module & { lessons: Lesson[] })[] };
+export type CourseWithModules = Course & { instructor?: User, modules: (Module & { lessons: Lesson[] })[] };

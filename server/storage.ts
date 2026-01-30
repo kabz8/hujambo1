@@ -108,7 +108,11 @@ export class DatabaseStorage implements IStorage {
       return { ...mod, lessons: modLessons };
     }));
 
-    return { ...course, modules: modulesWithLessons };
+    const [instructor] = course.instructorId 
+      ? await db.select().from(users).where(eq(users.id, course.instructorId))
+      : [undefined];
+
+    return { ...course, instructor, modules: modulesWithLessons };
   }
 
   async createCourse(course: InsertCourse): Promise<Course> {
