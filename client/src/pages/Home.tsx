@@ -4,6 +4,7 @@ import { Link } from "wouter";
 import { ArrowRight, CheckCircle2, Globe2, Sparkles, Clock } from "lucide-react";
 import { motion } from "framer-motion";
 import { useCourses } from "@/hooks/use-courses";
+import heroImage from "@assets/ChatGPT_Image_Jan_30,_2026,_01_19_53_PM_1769768410755.png";
 import { CourseCard } from "@/components/CourseCard";
 import { Skeleton } from "@/components/ui/skeleton";
 
@@ -23,10 +24,6 @@ export default function Home() {
               transition={{ duration: 0.5 }}
               className="max-w-2xl"
             >
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 text-primary text-sm font-medium mb-6">
-                <Sparkles className="w-4 h-4" />
-                <span>New courses added weekly</span>
-              </div>
               <h1 className="text-5xl lg:text-7xl font-display font-bold leading-[1.1] mb-6 tracking-tight">
                 Master Kiswahili <br/>
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-accent">One Lesson at a Time</span>
@@ -63,7 +60,7 @@ export default function Home() {
               <div className="relative rounded-2xl overflow-hidden shadow-2xl border border-white/10 ring-1 ring-black/5 rotate-2 hover:rotate-0 transition-transform duration-500">
                 {/* African landscape or student learning */}
                 <img 
-                  src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&q=80&w=1600" 
+                  src={heroImage} 
                   alt="Students learning together" 
                   className="w-full h-auto object-cover"
                 />
