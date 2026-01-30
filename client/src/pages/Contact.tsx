@@ -74,17 +74,17 @@ export default function Contact() {
                     </div>
                     <div>
                       <p className="font-semibold">Call Us</p>
-                      <p className="text-muted-foreground">+254 700 000000</p>
+                      <p className="text-muted-foreground">+1 (555) 000-0000</p>
                     </div>
                   </div>
 
                   <div className="flex items-start gap-4">
                     <div className="w-11 h-11 rounded-lg bg-primary/10 flex items-center justify-center text-primary shrink-0">
-                      <MapPin className="w-5 h-5" />
+                      <Globe2 className="w-5 h-5" />
                     </div>
                     <div>
-                      <p className="font-semibold">Office</p>
-                      <p className="text-muted-foreground">Nairobi, Kenya</p>
+                      <p className="font-semibold">Platform</p>
+                      <p className="text-muted-foreground">Online Learning Portal</p>
                     </div>
                   </div>
                 </div>
