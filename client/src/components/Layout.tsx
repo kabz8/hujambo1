@@ -1,7 +1,8 @@
 import { Link, useLocation } from "wouter";
 import { useAuth } from "@/hooks/use-auth";
+import logoLight from "@assets/ChatGPT_Image_Jan_30,_2026,_01_30_13_PM_1769769450597.png";
+import logoDark from "@assets/ChatGPT_Image_Jan_30,_2026,_01_28_03_PM_1769769456500.png";
 import { 
-  GraduationCap, 
   LogOut, 
   LayoutDashboard, 
   Loader2,
