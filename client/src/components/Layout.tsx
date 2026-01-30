@@ -50,10 +50,11 @@ export function Layout({ children }: { children: React.ReactNode }) {
           <div className="flex items-center gap-8">
             <Link href="/">
               <div className="flex items-center gap-2 cursor-pointer">
-                <div className="bg-primary rounded-lg p-1.5">
-                  <GraduationCap className="w-6 h-6 text-white" />
-                </div>
-                <span className="text-xl font-bold tracking-tight font-display">Hu-Jambo</span>
+                <img 
+                  src={theme === "light" ? logoLight : logoDark} 
+                  alt="Hu-Jambo" 
+                  className="h-10 w-auto"
+                />
               </div>
             </Link>
 
@@ -164,10 +165,11 @@ export function Layout({ children }: { children: React.ReactNode }) {
       <footer className="border-t bg-muted/40 py-12">
         <div className="container-custom text-center">
           <div className="flex items-center justify-center gap-2 mb-4">
-            <div className="bg-primary rounded-lg p-1.5">
-              <GraduationCap className="w-5 h-5 text-white" />
-            </div>
-            <span className="text-lg font-bold tracking-tight font-display">Hu-Jambo</span>
+            <img 
+              src={theme === "light" ? logoLight : logoDark} 
+              alt="Hu-Jambo" 
+              className="h-8 w-auto"
+            />
           </div>
           <p className="text-sm text-muted-foreground max-w-md mx-auto mb-8">
             Empowering the world to speak Kiswahili. Join thousands of learners mastering the language of East Africa.
