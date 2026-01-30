@@ -32,11 +32,13 @@ export default function CourseEditor() {
   const { data: course, isLoading } = useCourse(courseId);
   const { mutate: createCourse, isPending: isCreating } = useCreateCourse();
   const { mutate: updateCourse, isPending: isUpdating } = useUpdateCourse();
-  const { mutate: createModule } = useCreateModule();
-  const { mutate: createLesson } = useCreateLesson();
+  const { mutate: createModule, isPending: isCreatingModule } = useCreateModule();
+  const { mutate: createLesson, isPending: isAddingLesson } = useCreateLesson();
   
   const { toast } = useToast();
   const [isUploading, setIsUploading] = useState(false);
+  const [moduleDialogOpen, setModuleDialogOpen] = useState(false);
+  const [lessonDialogOpen, setLessonDialogOpen] = useState<number | null>(null);
   
   const form = useForm<InsertCourse>({
     resolver: zodResolver(formSchema),
@@ -214,7 +216,7 @@ export default function CourseEditor() {
           <div className="mt-12 space-y-6">
             <div className="flex items-center justify-between">
               <h2 className="text-2xl font-bold font-display">Curriculum</h2>
-              <Dialog>
+              <Dialog open={moduleDialogOpen} onOpenChange={setModuleDialogOpen}>
                 <DialogTrigger asChild>
                    <Button variant="outline" className="gap-2">
                     <Plus className="w-4 h-4" /> Add Module
@@ -234,8 +236,7 @@ export default function CourseEditor() {
                     }, { 
                       onSuccess: () => {
                         toast({ title: "Module created" });
-                        // Close dialog by clicking the overlay or using a state if preferred
-                        // But for now, we just let the cache invalidation refresh the UI
+                        setModuleDialogOpen(false);
                       },
                       onError: () => toast({ title: "Failed to create module", variant: "destructive" })
                     });
@@ -244,7 +245,9 @@ export default function CourseEditor() {
                       <Label>Module Title</Label>
                       <Input name="title" required placeholder="e.g. Introduction" />
                     </div>
-                    <Button type="submit" className="w-full">Create Module</Button>
+                    <Button type="submit" className="w-full" disabled={isCreatingModule}>
+                      {isCreatingModule ? <Loader2 className="w-4 h-4 animate-spin" /> : "Create Module"}
+                    </Button>
                   </form>
                 </DialogContent>
               </Dialog>
@@ -259,7 +262,10 @@ export default function CourseEditor() {
                       {module.title}
                     </div>
                     
-                    <Dialog>
+                    <Dialog 
+                      open={lessonDialogOpen === module.id} 
+                      onOpenChange={(open) => setLessonDialogOpen(open ? module.id : null)}
+                    >
                       <DialogTrigger asChild>
                         <Button size="sm" variant="ghost" className="h-8 gap-2">
                           <Plus className="w-3 h-3" /> Lesson
@@ -281,6 +287,7 @@ export default function CourseEditor() {
                           }, {
                             onSuccess: () => {
                               toast({ title: "Lesson added" });
+                              setLessonDialogOpen(null);
                             },
                             onError: () => toast({ title: "Failed to add lesson", variant: "destructive" })
                           });
@@ -303,7 +310,9 @@ export default function CourseEditor() {
                             <Label>Description</Label>
                             <Textarea name="content" />
                           </div>
-                          <Button type="submit" className="w-full">Add Lesson</Button>
+                          <Button type="submit" className="w-full" disabled={isAddingLesson}>
+                            {isAddingLesson ? <Loader2 className="w-4 h-4 animate-spin" /> : "Add Lesson"}
+                          </Button>
                         </form>
                       </DialogContent>
                     </Dialog>
