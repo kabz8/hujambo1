@@ -12,7 +12,7 @@ interface CourseCardProps {
 export function CourseCard({ course }: CourseCardProps) {
   return (
     <Link href={`/courses/${course.id}`}>
-      <Card className="h-full flex flex-col overflow-hidden border-none shadow-none hover:shadow-2xl hover:-translate-y-4 transition-all duration-700 cursor-pointer group bg-white rounded-[3rem]">
+      <Card className="h-full flex flex-col overflow-hidden border-none shadow-none hover:shadow-2xl hover:-translate-y-4 transition-all duration-700 cursor-pointer group bg-card rounded-[3rem]">
         <div className="relative aspect-[16/11] overflow-hidden">
           <img 
             src={course.imageUrl || `https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&q=80&w=800`} 
@@ -27,15 +27,15 @@ export function CourseCard({ course }: CourseCardProps) {
         </div>
         
         <CardContent className="p-10 flex flex-col flex-1">
-          <h3 className="font-display font-black text-3xl mb-4 leading-[1.1] tracking-tight group-hover:text-[#9b4dff] transition-colors">
+          <h3 className="font-display font-black text-3xl mb-4 leading-[1.1] tracking-tight group-hover:text-primary transition-colors">
             {course.title}
           </h3>
           
-          <p className="text-[#6a6a6a] text-base line-clamp-2 mb-8 font-medium leading-relaxed">
+          <p className="text-muted-foreground text-base line-clamp-2 mb-8 font-medium leading-relaxed">
             {course.description}
           </p>
           
-          <div className="mt-auto flex items-center justify-between pt-6 border-t border-gray-100">
+          <div className="mt-auto flex items-center justify-between pt-6 border-t border-border">
             <div className="flex flex-col">
               <span className="text-[10px] uppercase tracking-[0.1em] font-black text-muted-foreground mb-1">Price</span>
               <span className="font-black text-3xl text-[#10b981]">
@@ -43,7 +43,7 @@ export function CourseCard({ course }: CourseCardProps) {
               </span>
             </div>
             
-            <Button size="lg" className="rounded-full bg-[#2d2d2d] hover:bg-[#9b4dff] text-white font-black px-8 h-14 transition-all duration-500 shadow-2xl shadow-black/10 text-lg">
+            <Button size="lg" className="rounded-full bg-primary hover:bg-primary/90 text-primary-foreground font-black px-8 h-14 transition-all duration-500 shadow-2xl shadow-black/10 text-lg">
               Enroll Now
             </Button>
           </div>

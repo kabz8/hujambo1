@@ -164,7 +164,7 @@ export default function Home() {
                 desc: "Interactive exercises designed to help you handle real conversations confidently."
               }
             ].map((feature, i) => (
-              <div key={i} className="bg-background p-8 rounded-2xl shadow-sm border border-border/50 hover:shadow-md transition-shadow">
+              <div key={i} className="bg-card p-8 rounded-2xl shadow-sm border border-border/50 hover:shadow-md transition-shadow">
                 <div className="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center text-primary mb-6">
                   <feature.icon className="w-6 h-6" />
                 </div>
