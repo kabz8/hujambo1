@@ -84,7 +84,7 @@ export default function LessonPlayer() {
               {lesson.videoUrl ? (
                 lesson.videoUrl.includes('loom.com') ? (
                   <iframe
-                    src={lesson.videoUrl.replace('/share/', '/embed/')}
+                    src={lesson.videoUrl.replace('/share/', '/embed/').split('?')[0] + "?hide_owner=true&hide_share=true&hide_title=true&hide_embed_reveal=true"}
                     frameBorder="0"
                     webkitallowfullscreen
                     mozallowfullscreen

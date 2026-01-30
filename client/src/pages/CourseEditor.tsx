@@ -239,7 +239,14 @@ export default function CourseEditor() {
                           </div>
                           <div className="space-y-2">
                             <Label>Video URL (Loom/YouTube)</Label>
-                            <Input name="videoUrl" placeholder="https://www.loom.com/share/..." />
+                            <Input 
+                              name="videoUrl" 
+                              placeholder="https://www.loom.com/share/..." 
+                              defaultValue={lesson?.videoUrl || ""}
+                            />
+                            <p className="text-[10px] text-muted-foreground">
+                              Loom AI integration: Paste the share link, and we'll handle the embedding and player optimizations.
+                            </p>
                           </div>
                            <div className="space-y-2">
                             <Label>Description</Label>
