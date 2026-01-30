@@ -175,8 +175,19 @@ export function Layout({ children }: { children: React.ReactNode }) {
           <p className="text-sm text-muted-foreground max-w-md mx-auto mb-8">
             Empowering the world to speak Kiswahili. Join thousands of learners mastering the language of East Africa.
           </p>
-          <div className="pt-8 border-t text-sm text-muted-foreground">
-            © {new Date().getFullYear()} Hu-Jambo. All rights reserved.
+          <div className="pt-8 border-t text-sm text-muted-foreground flex flex-col gap-2">
+            <div>© {new Date().getFullYear()} Hu-Jambo. All rights reserved.</div>
+            <div className="text-xs opacity-70">
+              Designed by{" "}
+              <a 
+                href="https://milespace.co.ke" 
+                target="_blank" 
+                rel="noopener noreferrer"
+                className="hover:text-primary transition-colors underline underline-offset-4"
+              >
+                Milespace Group
+              </a>
+            </div>
           </div>
         </div>
       </footer>
