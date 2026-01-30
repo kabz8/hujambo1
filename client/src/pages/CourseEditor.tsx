@@ -69,16 +69,31 @@ export default function CourseEditor() {
   const onSubmit = (data: InsertCourse) => {
     if (isEditing) {
       updateCourse({ id: courseId, ...data }, {
-        onSuccess: () => toast({ title: "Course updated successfully" }),
-        onError: () => toast({ title: "Failed to update", variant: "destructive" })
+        onSuccess: () => {
+          toast({ title: "Course updated successfully" });
+          setLocation("/admin");
+        },
+        onError: (err: any) => {
+          toast({ 
+            title: "Failed to update", 
+            description: err.message || "An error occurred",
+            variant: "destructive" 
+          });
+        }
       });
     } else {
       createCourse(data, {
         onSuccess: (newCourse) => {
-          toast({ title: "Course created!" });
+          toast({ title: "Course created successfully!" });
           setLocation(`/admin/courses/${newCourse.id}/edit`);
         },
-        onError: () => toast({ title: "Failed to create", variant: "destructive" })
+        onError: (err: any) => {
+          toast({ 
+            title: "Failed to create", 
+            description: err.message || "An error occurred",
+            variant: "destructive" 
+          });
+        }
       });
     }
   };
