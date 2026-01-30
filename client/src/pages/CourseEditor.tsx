@@ -231,7 +231,14 @@ export default function CourseEditor() {
                       courseId: course.id,
                       title: formData.get("title") as string,
                       order: (course.modules?.length || 0) + 1,
-                    }, { onSuccess: () => document.getElementById("close-dialog")?.click() }); // brute force close
+                    }, { 
+                      onSuccess: () => {
+                        toast({ title: "Module created" });
+                        // Close dialog by clicking the overlay or using a state if preferred
+                        // But for now, we just let the cache invalidation refresh the UI
+                      },
+                      onError: () => toast({ title: "Failed to create module", variant: "destructive" })
+                    });
                   }} className="space-y-4 pt-4">
                     <div className="space-y-2">
                       <Label>Module Title</Label>
@@ -271,6 +278,11 @@ export default function CourseEditor() {
                             videoUrl: formData.get("videoUrl") as string,
                             content: formData.get("content") as string,
                             order: (module.lessons?.length || 0) + 1,
+                          }, {
+                            onSuccess: () => {
+                              toast({ title: "Lesson added" });
+                            },
+                            onError: () => toast({ title: "Failed to add lesson", variant: "destructive" })
                           });
                         }} className="space-y-4 pt-4">
                            <div className="space-y-2">
